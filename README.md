@@ -5,21 +5,27 @@ Place the cursor on a request and run `:rest.send`. Review the method and URL be
 ```http
 GET https://example.com/
 ###
-HEAD https://example.com/
+POST https://example.com/items
+Content-Type: application/json
+
+{"title":"Example"}
 ```
 
-This version uses `curl` for public GET and HEAD requests. Keep secrets out of the URL. Other local processes can see command arguments. Headers and request bodies are unsupported. The plugin does not follow redirects. The preview shows headers and up to 50,000 characters, with a 128 KiB download limit and a 20 second timeout.
+Use GET, HEAD, POST, PUT, PATCH or DELETE. Leave a blank line before a
+text body. Check the URL, headers and body before confirming. Avoid putting
+secrets in documents. The plugin passes request data to [curl](https://curl.se/docs/manpage.html#-K)
+over standard input and does not follow redirects. The preview shows headers
+and up to 50,000 characters, with a 128 KiB download limit and a 20 second timeout.
 
 ## Install
 
-Use the experimental Mitos plugin API 0.2. Check your version with
-`ms --health --summary`.
+Check that `ms --health --summary` shows plugin API 0.3, then run
 
 ```fish
 ms --install-plugin mitos-editor/rest.ms
 ```
 
-In an open editor, run `:plugin-reload rest`. Only run tools in a project you trust. Use `:workspace-trust` to review access.
+If you still use API 0.2, pin [v0.1.0](https://github.com/mitos-editor/rest.ms/releases/tag/v0.1.0) in your [Mitos config](https://github.com/mitos-editor/mitos/blob/main/book/src/plugins.md#keep-your-plugin-list-in-configtoml).
 
 ## Build locally
 
