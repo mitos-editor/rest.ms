@@ -19,7 +19,7 @@ and up to 50,000 characters, with a 128 KiB download limit and a 20 second timeo
 
 ## Install
 
-Check that `ms --health --summary` shows plugin API 0.3, then run
+Check that `ms --health --summary` shows plugin API 0.5, then run
 
 ```fish
 ms --install-plugin mitos-editor/rest.ms
